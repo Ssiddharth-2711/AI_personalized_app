@@ -1,0 +1,47 @@
+Decision Tree
+
+Decision Tree is a supervised machine learning algorithm used for classification and regression.
+
+A Decision Tree makes predictions by asking a sequence of questions about the input features.
+
+The tree consists of three main parts:
+
+1. Root Node
+The root node is the first and topmost node of the tree. It contains the feature used for the first split.
+
+2. Internal Node
+An internal node represents a decision based on a feature.
+
+3. Leaf Node
+A leaf node represents the final prediction or class.
+
+The process of dividing the data into smaller groups is called splitting.
+
+Decision Trees commonly use measures such as Entropy and Information Gain to select the best feature for splitting.
+
+Entropy measures the impurity or uncertainty in a dataset.
+
+The formula for entropy is:
+
+Entropy = -sum(p_i * log2(p_i))
+
+Information Gain measures how much uncertainty is reduced after splitting the data.
+
+A feature with higher Information Gain is generally preferred for the split.
+
+For classification, a Decision Tree predicts a class.
+
+For regression, a Decision Tree predicts a numerical value.
+
+Advantages of Decision Tree:
+- Easy to understand and interpret.
+- Can be used for classification and regression.
+- Does not require feature scaling.
+- Can represent complex decision rules.
+
+Disadvantages of Decision Tree:
+- Can overfit the training data.
+- Large trees can become difficult to understand.
+- Small changes in data can sometimes produce a different tree.
+
+Pruning can be used to reduce overfitting by limiting or removing unnecessary branches from the tree.

@@ -1,0 +1,30 @@
+Support Vector Machine (SVM)
+
+SVM is a supervised machine learning algorithm used mainly for classification and regression.
+
+The main goal of SVM is to find the best hyperplane that separates different classes of data.
+
+The margin is the distance between the hyperplane and the closest data points from each class.
+
+The closest data points to the decision boundary are called support vectors.
+
+A larger margin generally helps the model generalize better to unseen data.
+
+SVM can handle non-linear data using the kernel trick.
+
+Common SVM kernels include:
+1. Linear kernel
+2. Polynomial kernel
+3. RBF kernel
+4. Sigmoid kernel
+
+The RBF kernel is commonly used when the relationship between features and classes is non-linear.
+
+Advantages of SVM:
+- Effective in high-dimensional spaces.
+- Works well when there is a clear margin of separation.
+- Kernel functions allow non-linear classification.
+
+Disadvantages of SVM:
+- Can be computationally expensive for very large datasets.
+- Choosing the appropriate kernel and parameters can require experimentation.

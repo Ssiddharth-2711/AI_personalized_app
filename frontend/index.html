@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personalized Learning Platform</title>
+
+    <!-- Markdown rendering and HTML sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 18px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .primary {
+            color: white;
+            background: #2563eb;
+        }
+
+        .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .danger {
+            color: white;
+            background: #dc2626;
+        }
+
+        .secondary {
+            color: #1f2937;
+            background: #e5e7eb;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .auth-card h1 {
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .auth-card > p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .switch-auth {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .switch-auth button {
+            border: none;
+            background: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        #authMessage {
+            margin-top: 12px;
+            color: #dc2626;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 16px 0;
+        }
+
+        .header-content {
+            width: 92%;
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard {
+            padding: 28px 0 45px;
+        }
+
+        .welcome {
+            margin-bottom: 24px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card, .section {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .value {
+            margin-top: 8px;
+            font-size: 23px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            margin-bottom: 16px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .recommendation-card, .quiz-question {
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin: 14px 0;
+            background: #fff;
+        }
+
+        .recommendation-card h3,
+        .quiz-question h3,
+        .quiz-question h4 {
+            margin-bottom: 10px;
+        }
+
+        .recommendation-card p {
+            margin: 7px 0;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            background: #dbeafe;
+        }
+
+        .topic-input {
+            margin-bottom: 12px;
+        }
+
+        #tutorQuestion {
+            min-height: 110px;
+            margin-bottom: 12px;
+        }
+
+        #tutorStatus {
+            margin-top: 12px;
+            color: #475569;
+        }
+
+        #tutorAnswer {
+            margin-top: 18px;
+            padding: 22px;
+            min-height: 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #tutorAnswer:empty {
+            display: none;
+        }
+
+        #tutorAnswer h1,
+        #tutorAnswer h2,
+        #tutorAnswer h3,
+        #tutorAnswer h4 {
+            margin: 20px 0 10px;
+            line-height: 1.4;
+        }
+
+        #tutorAnswer h1:first-child,
+        #tutorAnswer h2:first-child,
+        #tutorAnswer h3:first-child {
+            margin-top: 0;
+        }
+
+        #tutorAnswer p {
+            margin: 10px 0;
+        }
+
+        #tutorAnswer ul,
+        #tutorAnswer ol {
+            padding-left: 26px;
+            margin: 10px 0;
+        }
+
+        #tutorAnswer li {
+            margin: 5px 0;
+        }
+
+        #tutorAnswer pre {
+            white-space: pre-wrap;
+            overflow-x: auto;
+            background: #e5e7eb;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        #tutorAnswer code {
+            background: #e5e7eb;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        #tutorAnswer pre code {
+            padding: 0;
+        }
+
+        #tutorAnswer table {
+            margin: 12px 0;
+        }
+
+        #tutorAnswer blockquote {
+            border-left: 4px solid #93c5fd;
+            padding-left: 14px;
+            color: #475569;
+            margin: 12px 0;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .status-error {
+            color: #b91c1c !important;
+        }
+
+        .status-success {
+            color: #15803d !important;
+        }
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .container, .header-content {
+                width: 94%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section, .card {
+                padding: 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .header-content button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="loginPage" class="auth-page">
+        <div class="auth-card">
+            <h1>🤖 AI Learning Platform</h1>
+            <p>Personalized learning powered by AI</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your registered email"
+                        required
+                    >
+                </div>
+
+                <button class="btn primary" type="submit" id="loginButton">
+                    Login
+                </button>
+            </form>
+
+            <div id="authMessage" role="status"></div>
+
+            <div class="switch-auth">
+                Don't have an account?
+                <button type="button" id="showRegisterButton">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerPage" class="auth-page hidden">
+        <div class="auth-card">
+            <h1>📝 Create Account</h1>
+            <p>Start your personalized learning journey</p>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="educationLevel">Education Level</label>
+                    <select id="educationLevel" required>
+                        <option value="">Select level</option>
+                        <option value="School">School</option>
+                        <option value="College">College</option>
+                        <option value="University">University</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="learningGoal">Learning Goal</label>
+                    <input
+                        type="text"
+                        id="learningGoal"
+                        placeholder="e.g. Learn Machine Learning"
+                        required
+                    >
+                </div>
+
+                <button class="btn primary" type="submit" id="registerButton">
+                    Register
+                </button>
+            </form>
+
+            <div id="registerMessage" role="status"></div>
+
+            <div class="switch-auth">
+                Already have an account?
+                <button type="button" id="showLoginButton">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    loadProgressChart();
+    <div id="dashboardPage" class="hidden">
+        <header>
+            <div class="header-content">
+                <h2>🤖 AI Personalized Learning</h2>
+                <button type="button" class="btn danger" id="logoutButton">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <div class="container">
+
+                <div class="welcome">
+                    <h1>Welcome, <span id="userName">Learner</span> 👋</h1>
+                    <p>Your personalized learning dashboard</p>
+                </div>
+
+                <!-- SUMMARY -->
+                <div class="cards">
+                    <div class="card">
+                        <h3>Weakest Topic</h3>
+                        <div class="value" id="currentTopic">-</div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Accuracy</h3>
+                        <div class="value" id="currentAccuracy">-</div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Learning Level</h3>
+                        <div class="value" id="currentLevel">-</div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Priority</h3>
+                        <div class="value" id="currentPriority">-</div>
+                    </div>
+                </div>
+
+                <!-- PERFORMANCE -->
+                <section class="section">
+                    <h2>📊 Learning Performance</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Topic</th>
+                                    <th>Accuracy</th>
+                                    <th>Correct</th>
+                                    <th>Total</th>
+                                    <th>Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="performanceTable">
+                                <tr>
+                                    <td colspan="5">Loading performance...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+<!-- PERSONALIZED STUDY PLAN -->
+<section class="section" id="studyPlanSection">
+
+    <h2>📅 Personalized Study Plan</h2>
+
+    <p>
+        Follow your personalized daily learning tasks
+        and track your study progress.
+    </p>
+
+    <button
+        type="button"
+        class="btn primary"
+        id="generateStudyPlanButton"
+    >
+        Generate Study Plan
+    </button>
+
+    <div id="studyPlanStatus" role="status"></div>
+
+    <div id="studyPlanContainer">
+        <p>Your study plan will appear here.</p>
+    </div>
+
+    <hr>
+
+    <h3>🔥 Study Streak</h3>
+
+    <div id="studyStreak">
+        <p>Loading study streak...</p>
+    </div>
+
+</section>
+
+
+                <div class="progress-chart-wrapper">
+    <h3>📈 Accuracy Progress by Topic</h3>
+    <p>See how your accuracy changes as you answer more questions.</p>
+    <canvas id="progressChart"></canvas>
+    <p id="progressMessage">Loading progress...</p>
+</div>
+
+                <!-- RECOMMENDATIONS -->
+                <section class="section">
+                    <h2>🎯 Personalized Recommendations</h2>
+                    <div id="recommendations">Loading recommendations...</div>
+                </section>
+
+                <!-- SMART PRACTICE -->
+                <section class="section">
+                    <h2>🎯 Recommended Practice</h2>
+                    <p>Practice questions based on your weakest topic.</p>
+                    <br>
+                    <button type="button" class="btn primary" id="smartPracticeButton">
+                        Start Recommended Practice
+                    </button>
+                    <div id="smartPracticeInfo"></div>
+                </section>
+
+                <!-- QUIZ -->
+                <section class="section">
+                    <h2>📝 Topic Quiz</h2>
+                    <label for="quizTopic">Enter a topic</label>
+                    <input
+                        class="topic-input"
+                        type="text"
+                        id="quizTopic"
+                        placeholder="Example: SVM"
+                    >
+                    <button type="button" class="btn primary" id="generateQuizButton">
+                        Generate Quiz
+                    </button>
+                    <div id="quizContainer"></div>
+                </section>
+
+                <!-- NORMAL PRACTICE -->
+                <section class="section">
+                    <h2>📚 Practice Questions</h2>
+                    <button type="button" class="btn primary" id="startPracticeButton">
+                        Start Practice
+                    </button>
+                    <div id="practiceArea"></div>
+                </section>
+
+                <!-- AI TUTOR -->
+                <section class="section" id="tutorSection">
+                    <h2>🤖 AI Tutor</h2>
+                    <p>Ask a question about SVM, KNN, Decision Trees, or another learning topic.</p>
+                    <br>
+
+                    <form id="tutorForm">
+                        <label for="tutorQuestion">Your question</label>
+                        <textarea
+                            id="tutorQuestion"
+                            rows="4"
+                            placeholder="Example: Explain KNN with an example."
+                            required
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            id="askTutorButton"
+                            class="btn primary"
+                        >
+                            🤖 Ask Tutor
+                        </button>
+                    </form>
+
+                    <p id="tutorStatus" role="status" aria-live="polite"></p>
+                    <div id="tutorAnswer" aria-live="polite"></div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>AI Personalized Learning Platform</footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        
+        "use strict";
+
+        // This page should be served by FastAPI, not opened directly as a file.
+        const API_URL = window.location.origin;
+
+        const $ = (id) => document.getElementById(id);
+
+        let performanceData = [];
+        let practiceQuestions = [];
+        let currentPracticeQuestion = 0;
+        let practiceScore = 0;
+
+        let recommendedQuestions = [];
+        let recommendedQuestionIndex = 0;
+
+        // ---------- COMMON HELPERS ----------
+
+        async function readResponse(response) {
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                const detail = data.detail;
+                const message = typeof detail === "string"
+                    ? detail
+                    : `Request failed (${response.status})`;
+
+                throw new Error(message);
+            }
+
+            return data;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        function setStatus(element, message, isError = false) {
+            element.textContent = message;
+            element.classList.toggle("status-error", isError);
+            element.classList.toggle("status-success", !isError && Boolean(message));
+        }
+
+        // ---------- AUTHENTICATION ----------
+
+        function showRegister() {
+            $("loginPage").classList.add("hidden");
+            $("registerPage").classList.remove("hidden");
+            $("registerMessage").textContent = "";
+        }
+
+        function showLogin() {
+            $("registerPage").classList.add("hidden");
+            $("loginPage").classList.remove("hidden");
+            $("authMessage").textContent = "";
+        }
+
+        async function register(event) {
+            event.preventDefault();
+
+            const button = $("registerButton");
+            const message = $("registerMessage");
+
+            button.disabled = true;
+            button.textContent = "Registering...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch(`${API_URL}/users/`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: $("registerName").value.trim(),
+                        email: $("registerEmail").value.trim(),
+                        education_level: $("educationLevel").value,
+                        learning_goal: $("learningGoal").value.trim()
+                    })
+                });
+
+                await readResponse(response);
+
+                alert("Registration successful. Please log in.");
+                $("registerForm").reset();
+                showLogin();
+            } catch (error) {
+                setStatus(message, error.message || "Registration failed.", true);
+            } finally {
+                button.disabled = false;
+                button.textContent = "Register";
+            }
+        }
+
+        async function login(event) {
+            event.preventDefault();
+
+            const button = $("loginButton");
+            const message = $("authMessage");
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch(`${API_URL}/users/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: $("loginEmail").value.trim()
+                    })
+                });
+
+                const data = await readResponse(response);
+
+                if (data.user_id == null) {
+                    throw new Error("The login API did not return a user ID.");
+                }
+
+                localStorage.setItem("user_id", String(data.user_id));
+                localStorage.setItem("user_name", data.name || "Learner");
+                localStorage.setItem("user_email", data.email || "");
+
+                showDashboard();
+            } catch (error) {
+                setStatus(message, error.message || "Login failed.", true);
+            } finally {
+                button.disabled = false;
+                button.textContent = "Login";
+            }
+        }
+
+        function showDashboard() {
+    $("loginPage").classList.add("hidden");
+    $("registerPage").classList.add("hidden");
+    $("dashboardPage").classList.remove("hidden");
+
+    $("userName").textContent =
+        localStorage.getItem("user_name") || "Learner";
+
+    loadPerformance();
+    loadRecommendations();
+
+    // Load study plan and progress
+    loadStudyPlan();
+    loadStudyStreak();
+    loadProgressChart();
+}
+
+        
+let progressChartInstance = null;
+
+async function loadProgressChart() {
+    const userId = localStorage.getItem("user_id");
+    const message = document.getElementById("progressMessage");
+    const canvas = document.getElementById("progressChart");
+
+    if (!userId || !canvas) return;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/progress/${encodeURIComponent(userId)}`
+        );
+
+        const history = await readResponse(response);
+
+        if (!Array.isArray(history) || history.length === 0) {
+            message.textContent = "No progress yet. Answer some practice questions first.";
+            if (progressChartInstance) {
+                progressChartInstance.destroy();
+                progressChartInstance = null;
+            }
+            return;
+        }
+
+        // Group cumulative accuracy values by topic.
+        const topicData = {};
+
+        history.forEach((item) => {
+            if (!topicData[item.topic]) {
+                topicData[item.topic] = [];
+            }
+
+            topicData[item.topic].push(Number(item.accuracy));
+        });
+
+        const maxAttempts = Math.max(
+            ...Object.values(topicData).map(values => values.length)
+        );
+
+        const labels = Array.from(
+            { length: maxAttempts },
+            (_, index) => `Attempt ${index + 1}`
+        );
+
+        const datasets = Object.entries(topicData).map(
+            ([topic, accuracies]) => ({
+                label: topic,
+                data: accuracies,
+                tension: 0.25,
+                spanGaps: false
+            })
+        );
+
+        if (progressChartInstance) {
+            progressChartInstance.destroy();
+        }
+
+        progressChartInstance = new Chart(canvas, {
+            type: "line",
+            data: {
+                labels,
+                datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                interaction: {
+                    mode: "nearest",
+                    intersect: false
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "Accuracy (%)"
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Attempts per topic"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+
+        message.textContent =
+            "Your cumulative accuracy after each recorded attempt.";
+
+    } catch (error) {
+        console.error("Progress chart error:", error);
+        message.textContent = "Unable to load the progress chart.";
+    }
+}
+
+        function logout() {
+            localStorage.removeItem("user_id");
+            localStorage.removeItem("user_name");
+            localStorage.removeItem("user_email");
+
+            $("dashboardPage").classList.add("hidden");
+            $("registerPage").classList.add("hidden");
+            $("loginPage").classList.remove("hidden");
+            $("loginEmail").value = "";
+            $("authMessage").textContent = "";
+        }
+
+        // ---------- PERFORMANCE ----------
+
+        async function loadPerformance() {
+            const userId = localStorage.getItem("user_id");
+            if (!userId) return;
+
+            const table = $("performanceTable");
+            table.innerHTML = "<tr><td colspan='5'>Loading performance...</td></tr>";
+
+            try {
+                const response = await fetch(`${API_URL}/performance/${encodeURIComponent(userId)}`);
+                performanceData = await readResponse(response);
+
+                if (!Array.isArray(performanceData) || performanceData.length === 0) {
+                    table.innerHTML = "<tr><td colspan='5'>No performance data yet. Try some practice questions.</td></tr>";
+                    $("currentTopic").textContent = "-";
+                    $("currentAccuracy").textContent = "-";
+                    $("currentLevel").textContent = "-";
+                    $("currentPriority").textContent = "-";
+                    return;
+                }
+
+                table.innerHTML = "";
+
+                performanceData.forEach((item) => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${escapeHtml(item.topic)}</td>
+                        <td>${escapeHtml(item.accuracy)}%</td>
+                        <td>${escapeHtml(item.correct_answers)}</td>
+                        <td>${escapeHtml(item.total_questions)}</td>
+                        <td>${escapeHtml(item.level)}</td>
+                    `;
+                    table.appendChild(row);
+                });
+
+                const weakest = performanceData.reduce((a, b) =>
+                    Number(a.accuracy) <= Number(b.accuracy) ? a : b
+                );
+
+                $("currentTopic").textContent = weakest.topic || "-";
+                $("currentAccuracy").textContent = `${weakest.accuracy ?? 0}%`;
+                $("currentLevel").textContent = weakest.level || "-";
+
+                const priority = Number(weakest.accuracy) < 50
+                    ? "High"
+                    : Number(weakest.accuracy) < 75
+                        ? "Medium"
+                        : "Low";
+
+                $("currentPriority").textContent = priority;
+            } catch (error) {
+                console.error("Performance error:", error);
+                table.innerHTML = `<tr><td colspan="5">${escapeHtml(error.message || "Unable to load performance.")}</td></tr>`;
+            }
+        }
+
+
+// =====================================
+// STUDY PLAN FUNCTIONS
+// =====================================
+
+// Load and display the study plan
+async function loadStudyPlan() {
+
+    const userId = localStorage.getItem("user_id");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/study-plan/${userId}`
+        );
+
+        const data = await readResponse(response);
+
+        const container = $("studyPlanContainer");
+
+        if (!data.tasks || data.tasks.length === 0) {
+            container.innerHTML = "<p>No study plan found. Generate one to get started.</p>";
+            return;
+        }
+
+        let html = "";
+
+        for (let day = 1; day <= 7; day++) {
+
+            const dayTasks = data.tasks.filter(
+                task => task.day_number === day
+            );
+
+            if (dayTasks.length === 0) continue;
+
+            html += `<h3>Day ${day}</h3>`;
+
+            dayTasks.forEach(task => {
+
+                html += `
+                    <div class="study-task">
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="study-task-checkbox"
+                                data-task-id="${task.id}"
+                                ${task.is_completed ? "checked" : ""}
+                            >
+
+                            <strong>${escapeHtml(task.task_title)}</strong>
+                        </label>
+
+                        <p>Topic: ${escapeHtml(task.topic)}</p>
+                        <p>Duration: ${task.duration_minutes} minutes</p>
+                    </div>
+                    <hr>
+                `;
+            });
+        }
+
+        container.innerHTML = html;
+
+        // Handle task completion
+        container.querySelectorAll(".study-task-checkbox")
+            .forEach(checkbox => {
+
+                checkbox.addEventListener("change", async function () {
+
+                    await updateStudyTask(
+                        this.dataset.taskId,
+                        this.checked
+                    );
+
+                });
+
+            });
+
+    } catch (error) {
+
+        $("studyPlanContainer").textContent =
+            "Unable to load study plan: " + error.message;
+
+    }
+}
+
+
+// Update task completion status
+async function updateStudyTask(taskId, isCompleted) {
+
+    const userId = localStorage.getItem("user_id");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/study-plan/${userId}/tasks/${taskId}`,
+            {
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    is_completed: isCompleted
+                })
+            }
+        );
+
+        await readResponse(response);
+
+        await loadStudyPlan();
+        await loadStudyStreak();
+
+    } catch (error) {
+
+        alert("Unable to update task: " + error.message);
+
+        await loadStudyPlan();
+
+    }
+}
+
+
+// Load study streak
+async function loadStudyStreak() {
+
+    const userId = localStorage.getItem("user_id");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/study-plan/${userId}/streak`
+        );
+
+        const data = await readResponse(response);
+
+        $("studyStreak").innerHTML = `
+            <p>🔥 Current Streak: ${data.current_streak} days</p>
+            <p>🏆 Longest Streak: ${data.longest_streak} days</p>
+            <p>📅 Total Study Days: ${data.study_days}</p>
+        `;
+
+    } catch (error) {
+
+        $("studyStreak").textContent =
+            "Unable to load study streak.";
+
+    }
+}
+
+
+// Generate a seven-day study plan
+
+async function generateStudyPlan() {
+
+    const userId = localStorage.getItem("user_id");
+    const button = $("generateStudyPlanButton");
+
+    button.disabled = true;
+    button.textContent = "Generating...";
+
+    try {
+
+        // 1. Fetch personalized recommendations
+        const recommendationResponse = await fetch(
+            `${API_URL}/recommendations/${userId}`
+        );
+
+        const recommendations = await readResponse(
+            recommendationResponse
+        );
+
+        if (!recommendations.length) {
+            throw new Error("No recommendations available.");
+        }
+
+        // 2. Sort topics by accuracy (lowest first)
+        const sortedTopics = [...recommendations].sort(
+            (a, b) => a.accuracy - b.accuracy
+        );
+
+        // 3. Define learning activities
+        const activities = [
+            "Study basic concepts",
+            "Understand important definitions",
+            "Study practical examples",
+            "Practice beginner questions",
+            "Practice intermediate questions",
+            "Revise difficult concepts",
+            "Complete topic revision"
+        ];
+
+        // 4. Distribute topics across seven days
+        const tasks = [];
+
+        for (let day = 1; day <= 7; day++) {
+
+            const topic = sortedTopics[(day - 1) % sortedTopics.length];
+
+            tasks.push({
+                day_number: day,
+                topic: topic.topic,
+                task_title: activities[day - 1],
+                duration_minutes: 60
+            });
+        }
+
+        // 5. Save the personalized plan
+        const response = await fetch(
+            `${API_URL}/study-plan/${userId}/generate`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    replace_exiting: true,
+                    tasks: tasks
+                })
+            }
+        );
+
+        const data = await readResponse(response);
+
+        $("studyPlanStatus").textContent = data.message;
+
+        await loadStudyPlan();
+        await loadStudyStreak();
+
+    } catch (error) {
+
+        $("studyPlanStatus").textContent =
+            "Error: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Generate Study Plan";
+
+    }
+}
+
+
+        // ---------- RECOMMENDATIONS ----------
+
+        async function loadRecommendations() {
+            const userId = localStorage.getItem("user_id");
+            const container = $("recommendations");
+
+            if (!userId) return;
+
+            container.textContent = "Loading recommendations...";
+
+            try {
+                const response = await fetch(`${API_URL}/recommendations/${encodeURIComponent(userId)}`);
+                const recommendations = await readResponse(response);
+
+                container.innerHTML = "";
+
+                if (!Array.isArray(recommendations) || recommendations.length === 0) {
+                    container.textContent = "No recommendations available yet. Answer some questions to build your learning profile.";
+                    return;
+                }
+
+                recommendations.forEach((item) => {
+                    const card = document.createElement("div");
+                    card.className = "recommendation-card";
+
+                    card.innerHTML = `
+                        <h3>${escapeHtml(item.topic)}</h3>
+                        <p><strong>Accuracy:</strong> ${escapeHtml(item.accuracy)}%</p>
+                        <p><strong>Level:</strong> ${escapeHtml(item.level)}</p>
+                        <p><strong>Priority:</strong> ${escapeHtml(item.priority)}</p>
+                        <p>${escapeHtml(item.recommendation)}</p>
+                    `;
+
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "btn primary";
+                    button.textContent = "Practice Now";
+                    button.addEventListener("click", () => startRecommendedPractice(item.topic));
+
+                    card.appendChild(button);
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error("Recommendations error:", error);
+                container.textContent = error.message || "Unable to load recommendations.";
+            }
+        }
+
+        // ---------- RECOMMENDED PRACTICE ----------
+
+        async function startRecommendedPractice(topic) {
+            const userId = localStorage.getItem("user_id");
+
+            if (!userId) {
+                alert("Please log in first.");
+                return;
+            }
+
+            $("smartPracticeInfo").textContent = `Loading ${topic} questions...`;
+
+            try {
+                const response = await fetch(`${API_URL}/recommendations/${encodeURIComponent(userId)}`);
+                const recommendations = await readResponse(response);
+                const recommendation = recommendations.find(item => item.topic === topic);
+
+                if (!recommendation || !Array.isArray(recommendation.questions) || recommendation.questions.length === 0) {
+                    $("smartPracticeInfo").textContent = "No questions are available for this topic.";
+                    return;
+                }
+
+                recommendedQuestions = recommendation.questions;
+                recommendedQuestionIndex = 0;
+                showRecommendedQuestion();
+            } catch (error) {
+                console.error("Recommended practice error:", error);
+                $("smartPracticeInfo").textContent = error.message || "Unable to load practice questions.";
+            }
+        }
+
+        function showRecommendedQuestion() {
+            const container = $("smartPracticeInfo");
+
+            if (recommendedQuestionIndex >= recommendedQuestions.length) {
+                container.innerHTML = "<h3>🎉 Recommended practice completed!</h3>";
+                loadPerformance();
+                loadRecommendations();
+                return;
+            }
+
+            const question = recommendedQuestions[recommendedQuestionIndex];
+
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <p>Question ${recommendedQuestionIndex + 1} of ${recommendedQuestions.length}</p>
+                    <h3>${escapeHtml(question.question)}</h3>
+                    <div id="recommendedOptions"></div>
+                    <p id="recommendedResult" role="status"></p>
+                </div>
+            `;
+
+            const options = $("recommendedOptions");
+
+            [
+                ["A", question.option_a],
+                ["B", question.option_b],
+                ["C", question.option_c],
+                ["D", question.option_d]
+            ].forEach(([letter, answer]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "quiz-option";
+                button.textContent = `${letter}. ${answer}`;
+                button.addEventListener("click", () => {
+                    submitRecommendedAnswer(question.id, answer, button.parentElement);
+                });
+                options.appendChild(button);
+            });
+        }
+
+        async function submitRecommendedAnswer(questionId, selectedAnswer, optionsContainer) {
+            const userId = localStorage.getItem("user_id");
+            const result = $("recommendedResult");
+
+            optionsContainer.querySelectorAll("button").forEach(button => {
+                button.disabled = true;
+            });
+
+            try {
+                const response = await fetch(`${API_URL}/practice/submit`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user_id: Number(userId),
+                        question_id: questionId,
+                        selected_answer: selectedAnswer
+                    })
+                });
+
+                const data = await readResponse(response);
+                result.textContent = `${data.result || "Answer submitted."} Correct answer: ${data.correct_answer || "Not provided"}`;
+
+                setTimeout(() => {
+                    recommendedQuestionIndex++;
+                    showRecommendedQuestion();
+                }, 1000);
+            } catch (error) {
+                console.error("Answer submission error:", error);
+                result.textContent = error.message || "Unable to submit answer.";
+                optionsContainer.querySelectorAll("button").forEach(button => {
+                    button.disabled = false;
+                });
+            }
+        }
+
+        // ---------- SMART PRACTICE ----------
+
+        async function startSmartPractice() {
+            const userId = localStorage.getItem("user_id");
+            const container = $("smartPracticeInfo");
+
+            if (!userId) {
+                alert("Please log in first.");
+                return;
+            }
+
+            container.textContent = "Finding your weakest topic...";
+
+            try {
+                const response = await fetch(`${API_URL}/performance/${encodeURIComponent(userId)}`);
+                const data = await readResponse(response);
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    container.textContent = "No performance data yet. Start with Practice Questions.";
+                    return;
+                }
+
+                const weakest = data.reduce((a, b) =>
+                    Number(a.accuracy) <= Number(b.accuracy) ? a : b
+                );
+
+                container.innerHTML = `
+                    <div class="quiz-question">
+                        <h3>Weakest Topic: ${escapeHtml(weakest.topic)}</h3>
+                        <p>Accuracy: ${escapeHtml(weakest.accuracy)}%</p>
+                        <p>Level: ${escapeHtml(weakest.level)}</p>
+                    </div>
+                `;
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "btn primary";
+                button.textContent = "Practice This Topic";
+                button.addEventListener("click", () => startRecommendedPractice(weakest.topic));
+                container.appendChild(button);
+            } catch (error) {
+                console.error("Smart practice error:", error);
+                container.textContent = error.message || "Unable to find your weakest topic.";
+            }
+        }
+
+        // ---------- QUIZ GENERATION ----------
+
+        async function generateQuiz() {
+            const topic = $("quizTopic").value.trim();
+            const container = $("quizContainer");
+
+            if (!topic) {
+                alert("Please enter a topic.");
+                $("quizTopic").focus();
+                return;
+            }
+
+            container.textContent = "Generating quiz...";
+
+            try {
+                const response = await fetch(`${API_URL}/quiz/generate`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        topic: topic,
+                        number_of_questions: 3
+                    })
+                });
+
+                const data = await readResponse(response);
+                container.innerHTML = `<h3>${escapeHtml(topic)} Quiz</h3>`;
+
+                if (!Array.isArray(data.questions) || data.questions.length === 0) {
+                    container.innerHTML += "<p>No questions available for this topic.</p>";
+                    return;
+                }
+
+                data.questions.forEach((question, index) => {
+                    const block = document.createElement("div");
+                    block.className = "quiz-question";
+
+                    block.innerHTML = `
+                        <h4>Q${index + 1}. ${escapeHtml(question.question)}</h4>
+                        <div class="quiz-options"></div>
+                        <p class="quiz-result" role="status"></p>
+                    `;
+
+                    const optionsContainer = block.querySelector(".quiz-options");
+                    const result = block.querySelector(".quiz-result");
+
+                    [
+                        ["A", question.option_a],
+                        ["B", question.option_b],
+                        ["C", question.option_c],
+                        ["D", question.option_d]
+                    ].forEach(([letter, answer]) => {
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "quiz-option";
+                        button.textContent = `${letter}. ${answer}`;
+
+                        button.addEventListener("click", async () => {
+                            optionsContainer.querySelectorAll("button").forEach(b => b.disabled = true);
+
+                            try {
+                                const submitResponse = await fetch(`${API_URL}/practice/submit`, {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        user_id: Number(localStorage.getItem("user_id")),
+                                        question_id: question.id,
+                                        selected_answer: answer
+                                    })
+                                });
+
+                                const resultData = await readResponse(submitResponse);
+                                result.textContent = `${resultData.result || "Submitted"} — Correct answer: ${resultData.correct_answer || "Not provided"}`;
+
+                                loadPerformance();
+                                loadRecommendations();
+                            } catch (error) {
+                                result.textContent = error.message || "Unable to submit answer.";
+                                optionsContainer.querySelectorAll("button").forEach(b => b.disabled = false);
+                            }
+                        });
+
+                        optionsContainer.appendChild(button);
+                    });
+
+                    container.appendChild(block);
+                });
+            } catch (error) {
+                console.error("Quiz generation error:", error);
+                container.textContent = error.message || "Unable to generate quiz.";
+            }
+        }
+
+        // ---------- NORMAL PRACTICE ----------
+
+        async function startPractice() {
+            const userId = localStorage.getItem("user_id");
+            const area = $("practiceArea");
+
+            if (!userId) {
+                alert("Please log in first.");
+                return;
+            }
+
+            area.textContent = "Loading practice questions...";
+
+            try {
+                const response = await fetch(`${API_URL}/practice/${encodeURIComponent(userId)}`);
+                const data = await readResponse(response);
+
+                practiceQuestions = Array.isArray(data.practice_questions)
+                    ? data.practice_questions
+                    : [];
+
+                currentPracticeQuestion = 0;
+                practiceScore = 0;
+
+                if (practiceQuestions.length === 0) {
+                    area.textContent = "No practice questions are currently available.";
+                    return;
+                }
+
+                showPracticeQuestion();
+            } catch (error) {
+                console.error("Practice error:", error);
+                area.textContent = error.message || "Unable to load practice questions.";
+            }
+        }
+
+        function showPracticeQuestion() {
+            const area = $("practiceArea");
+
+            if (currentPracticeQuestion >= practiceQuestions.length) {
+                area.innerHTML = `
+                    <div class="quiz-question">
+                        <h3>🎉 Practice Completed</h3>
+                        <p>Score: ${practiceScore} / ${practiceQuestions.length}</p>
+                    </div>
+                `;
+                loadPerformance();
+                loadRecommendations();
+                return;
+            }
+
+            const question = practiceQuestions[currentPracticeQuestion];
+
+            area.innerHTML = `
+                <div class="quiz-question">
+                    <p>Question ${currentPracticeQuestion + 1} of ${practiceQuestions.length}</p>
+                    <h3>${escapeHtml(question.question)}</h3>
+                    <div id="normalOptions"></div>
+                    <p id="normalPracticeResult" role="status"></p>
+                </div>
+            `;
+
+            const optionsContainer = $("normalOptions");
+
+            [
+                ["A", question.option_a],
+                ["B", question.option_b],
+                ["C", question.option_c],
+                ["D", question.option_d]
+            ].forEach(([letter, answer]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "quiz-option";
+                button.textContent = `${letter}. ${answer}`;
+                button.addEventListener("click", () => submitNormalPractice(question.id, answer));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        async function submitNormalPractice(questionId, selectedAnswer) {
+            const result = $("normalPracticeResult");
+            const buttons = $("normalOptions").querySelectorAll("button");
+            buttons.forEach(button => button.disabled = true);
+
+            try {
+                const response = await fetch(`${API_URL}/practice/submit`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user_id: Number(localStorage.getItem("user_id")),
+                        question_id: questionId,
+                        selected_answer: selectedAnswer
+                    })
+                });
+
+                const data = await readResponse(response);
+
+                if (data.result === "Correct") {
+                    practiceScore++;
+                    result.textContent = "✅ Correct!";
+                } else {
+                    result.textContent = `❌ Incorrect. Correct answer: ${data.correct_answer || "Not provided"}`;
+                }
+
+                setTimeout(() => {
+                    currentPracticeQuestion++;
+                    showPracticeQuestion();
+                }, 1000);
+            } catch (error) {
+                console.error("Practice submission error:", error);
+                result.textContent = error.message || "Unable to submit answer.";
+                buttons.forEach(button => button.disabled = false);
+            }
+        }
+
+        // ---------- AI TUTOR ----------
+
+        async function askTutor(event) {
+            if (event) event.preventDefault();
+
+            const questionInput = $("tutorQuestion");
+            const answerBox = $("tutorAnswer");
+            const statusBox = $("tutorStatus");
+            const button = $("askTutorButton");
+
+            // This message also helps identify missing HTML elements.
+            if (!questionInput || !answerBox || !statusBox || !button) {
+                alert("AI Tutor elements are missing. Check the IDs in index.html.");
+                return;
+            }
+
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                setStatus(statusBox, "Please enter a question first.", true);
+                questionInput.focus();
+                return;
+            }
+
+            const userId = localStorage.getItem("user_id");
+
+            if (!userId) {
+                setStatus(statusBox, "Please log in before asking the tutor.", true);
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Thinking...";
+            statusBox.classList.remove("status-error", "status-success");
+            statusBox.textContent = "🤖 Your AI Tutor is preparing an answer...";
+            answerBox.textContent = "";
+
+            try {
+                const response = await fetch(`${API_URL}/tutor/ask`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        user_id: Number(userId),
+                        question: question
+                    })
+                });
+
+                const data = await readResponse(response);
+                const answer = typeof data.answer === "string"
+                    ? data.answer
+                    : "";
+
+                if (!answer.trim()) {
+                    throw new Error("The tutor API returned an empty answer.");
+                }
+
+                // Render Markdown safely when both libraries are available.
+                if (
+                    window.marked &&
+                    typeof window.marked.parse === "function" &&
+                    window.DOMPurify &&
+                    typeof window.DOMPurify.sanitize === "function"
+                ) {
+                    const html = window.marked.parse(answer);
+                    answerBox.innerHTML = window.DOMPurify.sanitize(html);
+                    setStatus(statusBox, "Answer ready.", false);
+                } else {
+                    // If a CDN is blocked, still show the answer.
+                    answerBox.textContent = answer;
+                    setStatus(
+                        statusBox,
+                        "Answer received. Markdown libraries did not load, so this answer is shown as plain text.",
+                        false
+                    );
+                }
+            } catch (error) {
+                console.error("AI Tutor error:", error);
+                setStatus(statusBox, error.message || "Could not get an answer.", true);
+                answerBox.textContent = "";
+            } finally {
+                button.disabled = false;
+                button.textContent = "🤖 Ask Tutor";
+            }
+        }
+
+        // ---------- CONNECT EVENTS ----------
+
+        $("showRegisterButton").addEventListener("click", showRegister);
+        $("showLoginButton").addEventListener("click", showLogin);
+        $("registerForm").addEventListener("submit", register);
+        $("loginForm").addEventListener("submit", login);
+        $("logoutButton").addEventListener("click", logout);
+        $("smartPracticeButton").addEventListener("click", startSmartPractice);
+        $("generateQuizButton").addEventListener("click", generateQuiz);
+        $("startPracticeButton").addEventListener("click", startPractice);
+
+        // Using the form submit event supports both clicking the button and pressing Enter.
+        $("tutorForm").addEventListener("submit", askTutor);
+        $("generateStudyPlanButton").addEventListener(
+    "click",
+    generateStudyPlan
+);
+
+        // Restore the dashboard if the user is already logged in.
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("user_id")) {
+                showDashboard();
+            }
+        });
+    </script>
+</body>
+</html>

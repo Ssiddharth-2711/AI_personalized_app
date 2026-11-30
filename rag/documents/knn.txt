@@ -1,0 +1,33 @@
+K-Nearest Neighbors (KNN)
+
+K-Nearest Neighbors is a supervised machine learning algorithm used for classification and regression.
+
+The main idea of KNN is to find the K closest data points to a new data point and use their information to make a prediction.
+
+In classification, KNN assigns the class that appears most frequently among the K nearest neighbors.
+
+For example, if K = 3 and two nearby points belong to Class A while one belongs to Class B, the new point is classified as Class A.
+
+KNN commonly uses distance measures such as Euclidean distance.
+
+Euclidean distance between two points can be calculated as:
+
+d = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+
+The value of K is important.
+
+A small value of K can make the model sensitive to noise.
+
+A large value of K can make the model less sensitive to individual data points.
+
+Advantages of KNN:
+- Simple and easy to understand.
+- No complex training process.
+- Can be used for classification and regression.
+
+Disadvantages of KNN:
+- Prediction can be slow for large datasets.
+- Sensitive to the scale of features.
+- Choosing the correct value of K is important.
+
+KNN is called a lazy learning algorithm because it does not build a complex model during training. It mainly stores the training data and performs calculations when making predictions.
